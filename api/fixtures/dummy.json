@@ -1,0 +1,97 @@
+[
+    {
+        "model": "projects.project",
+        "pk": 1,
+        "fields": {
+            "name": "Apollo"
+        }
+    },
+    {
+        "model": "projects.project",
+        "pk": 2,
+        "fields": {
+            "name": "Hermes"
+        }
+    },
+    {
+        "model": "projects.member",
+        "pk": 1,
+        "fields": {
+            "name": "Alice Johnson",
+            "project": 1
+        }
+    },
+    {
+        "model": "projects.member",
+        "pk": 2,
+        "fields": {
+            "name": "Bob Smith",
+            "project": 1
+        }
+    },
+    {
+        "model": "projects.member",
+        "pk": 3,
+        "fields": {
+            "name": "Carol White",
+            "project": 2
+        }
+    },
+    {
+        "model": "projects.label",
+        "pk": 1,
+        "fields": {
+            "name": "bug",
+            "project": 1
+        }
+    },
+    {
+        "model": "projects.label",
+        "pk": 2,
+        "fields": {
+            "name": "feature",
+            "project": 1
+        }
+    },
+    {
+        "model": "projects.label",
+        "pk": 3,
+        "fields": {
+            "name": "enhancement",
+            "project": 2
+        }
+    },
+    {
+        "model": "projects.issue",
+        "pk": 1,
+        "fields": {
+            "title": "Login page crashes on submit",
+            "description": "The login form throws a 500 error when submitting valid credentials in production.",
+            "project": 1,
+            "assignees": [1, 2],
+            "labels": [1]
+        }
+    },
+    {
+        "model": "projects.issue",
+        "pk": 2,
+        "fields": {
+            "title": "Add dark mode support",
+            "description": "Implement a dark mode toggle in the user settings panel.",
+            "project": 1,
+            "assignees": [1],
+            "labels": [2]
+        }
+    },
+    {
+        "model": "projects.issue",
+        "pk": 3,
+        "fields": {
+            "title": "Improve dashboard load time",
+            "description": "The dashboard takes over 4 seconds to load due to unoptimised queries. Investigate and add caching.",
+            "project": 2,
+            "assignees": [3],
+            "labels": [3]
+        }
+    }
+]
