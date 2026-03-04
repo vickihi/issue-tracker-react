@@ -51,7 +51,7 @@
         "fields": {
             "name": "feature",
             "project": 1
-        }
+        }  
     },
     {
         "model": "projects.label",
