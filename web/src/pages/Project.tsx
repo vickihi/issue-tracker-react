@@ -21,7 +21,7 @@ export function Project() {
 
     useEffect(() => {
         async function getProject(): Promise<void> {
-            const res = await fetch(`${process.env.API_BASE_URL}/projects/${projectId}/`);    
+            const res = await fetch(`${process.env.API_BASE_URL}/projects/${projectId}/`);
             const data = await res.json();
             setProjectName(data.name || "No project name");
             setMembers(data.members || []);
