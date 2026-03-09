@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link } from "lib/router";
+import { getList, createItem, updateItem, deleteItem } from "../api/crud";
 
 type Project = {
     id: number;
@@ -16,52 +17,33 @@ export function Home() {
 
     useEffect(() => {
         async function getProjects(): Promise<void> {
-            const res = await fetch(`${url}/projects/`);  
-            const data = await res.json();
+            const data = await getList(`${url}/projects/`);  
             setProjects(data);
         }
         getProjects();   
     }, [])
 
     async function handleCreate(): Promise<void> {
-        const res = await fetch(`${url}/projects/`, {
-            method: "POST",
-            headers: {
-                "Content-Type": "application/json"
-            },
-            body: JSON.stringify({
-                name: newProjectName
-            })
-        })
+        if (!newProjectName) return;
 
-        const data = await res.json();
+        const data = await createItem(`${url}/projects/`, { name: newProjectName });
         setProjects((prev) => [...prev, data]);
-
         setNewProjectName("");
     }
 
-    function handleRename(id: number): void {
-        fetch(`${url}/projects/${id}/`, {
-            method: "PATCH",
-            headers: {
-                "Content-Type": "application/json"
-            },
-            body: JSON.stringify({
-                name: editingName
-            })
-        })
+    async function handleRename(id: number): Promise<void> {
+        if (!editingName) return;
 
+        await updateItem(`${url}/projects/`, id, { name: editingName });
         setProjects((prev) =>
             prev.map((p) => (p.id === id ? { ...p, name: editingName } : p))
         );
-
         setEditingId(null);
+        setEditingName("");
     }
 
-    function handleDelete(id: number): void {
-        fetch(`${url}/projects/${id}/`, {
-            method: "DELETE"
-        })
+    async function handleDelete(id: number): Promise<void> {
+        await deleteItem(`${url}/projects/`, id);
         setProjects((prev) => prev.filter((p) => p.id !== id));
     }
 
