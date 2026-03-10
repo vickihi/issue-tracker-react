@@ -1,6 +1,9 @@
 import { useEffect, useState } from "react";
 import { useParams } from "lib/router";
 import { Nav } from "../components/Nav.tsx";
+import { MembersPanel } from "../components/MembersPanel.tsx";
+import { LabelsPanel } from "../components/LabelsPanel.tsx";
+import { getList } from "../api/crud";
 
 type Member = { id: number, name: string };
 type Label = { id: number, name: string };
@@ -13,6 +16,7 @@ type Issue = {
 };
 
 export function Project() {
+    const url = process.env.API_BASE_URL;
     const [projectName, setProjectName] = useState<string>("");
     const [members, setMembers] = useState<Member[]>([]);
     const [labels, setLabels] = useState<Label[]>([]); 
@@ -21,40 +25,27 @@ export function Project() {
 
     useEffect(() => {
         async function getProject(): Promise<void> {
-            const res = await fetch(`${process.env.API_BASE_URL}/projects/${projectId}/`);
-            const data = await res.json();
+            const data = await getList(`${url}/projects/${projectId}/`);
             setProjectName(data.name || "No project name");
             setMembers(data.members || []);
             setLabels(data.labels || []);
             setIssues(data.issues || []);  
         }
-        getProject();   
-    }, [])
+        if (projectId) {
+            getProject();   
+        }
+    }, [projectId, url]);
+
+    if (!projectId) return <div>Loading...</div>;
 
     return (
         <>
             <Nav />
             <h1>Project: {projectName}</h1>
-            <h2>Members:</h2>
-            <ul> 
-                {members.map(m => {
-                    return (
-                        <li key={m.id}>
-                            {m.name || "No member name"}
-                        </li>
-                    )
-                })}
-            </ul>
-            <h2>Labels:</h2>
-            <ul>
-                {labels.map(l => {
-                    return (
-                        <li key={l.id}>
-                            {l.name || "No label name"}
-                        </li>
-                    )
-                })}
-            </ul>
+            <div>
+                <MembersPanel projectId={projectId} members={members} setMembers={setMembers} />
+                <LabelsPanel projectId={projectId} labels={labels} setLabels={setLabels} />
+            </div>
             <h2>Issues:</h2>
             <ul>
                 {issues.map(i => {
