@@ -2,6 +2,7 @@ import { useParams } from "lib/router";
 import { useEffect, useState } from "react";
 import { getList } from "../api/crud";
 import { IssueCard } from "../components/IssueCard.tsx";
+import { IssueFilters } from "../components/IssueFilters.tsx";
 import { IssueForm } from "../components/IssueForm.tsx";
 import { LabelsPanel } from "../components/LabelsPanel.tsx";
 import { MembersPanel } from "../components/MembersPanel.tsx";
@@ -25,7 +26,6 @@ export function Project() {
     const [issues, setIssues] = useState<Issue[]>([]);
     const { projectId } = useParams();
     const [isAddingIssue, setIsAddingIssue] = useState(false);
-
     const [searchQuery, setSearchQuery] = useState("");
     const [filterAssignees, setFilterAssignees] = useState<number[]>([]);
     const [filterLabels, setFilterLabels] = useState<number[]>([]);
@@ -36,17 +36,7 @@ export function Project() {
         setProjectName(data.name || "No project name");
         setMembers(data.members || []);
         setLabels(data.labels || []);
-        setIssues(
-            (data.issues || []).map((issue: any) => ({
-                ...issue,
-                assignees: issue.assignees.map((assignee: any) =>
-                    typeof assignee === "object" ? assignee.id : assignee
-                ),
-                labels: issue.labels.map((label: any) =>
-                    typeof label === "object" ? label.id : label
-                ),
-            })),
-        );
+        setIssues(data.issues || []);
     }
 
     useEffect(() => {
@@ -100,13 +90,24 @@ export function Project() {
                         <h2>Issues</h2>
                         {!isAddingIssue && (
                             <button
-                                className="add-issue-button"
+                                className="btn-add"
                                 onClick={() => setIsAddingIssue(true)}
                             >
                                 + Add Issue
                             </button>
                         )}
                     </div>
+
+                    <IssueFilters
+                        members={members}
+                        labels={labels}
+                        searchQuery={searchQuery}
+                        filterAssignees={filterAssignees}
+                        filterLabels={filterLabels}
+                        onSearchChange={setSearchQuery}
+                        onAssigneeToggle={toggleFilterAssignee}
+                        onLabelToggle={toggleFilterLabel}
+                    />
 
                     {isAddingIssue && (
                         <IssueForm
@@ -120,59 +121,6 @@ export function Project() {
                             onCancel={() => setIsAddingIssue(false)}
                         />
                     )}
-
-                    <div className="issue-filters">
-                        <div className="filter-group">
-                            <label htmlFor="issue-search">
-                                <strong>Search by title</strong>
-                            </label>
-                            <input
-                                id="issue-search"
-                                type="text"
-                                placeholder="Search issues by title..."
-                                value={searchQuery}
-                                onChange={e => setSearchQuery(e.target.value)}
-                            />
-                        </div>
-
-                        <div className="filter-group">
-                            <strong>Filter by Assignee:</strong>
-                            <div className="filter-checkboxes">
-                                {members.map(member => (
-                                    <label key={member.id}>
-                                        <input
-                                            type="checkbox"
-                                            checked={filterAssignees.includes(
-                                                member.id,
-                                            )}
-                                            onChange={() =>
-                                                toggleFilterAssignee(member.id)}
-                                        />
-                                        {member.name}
-                                    </label>
-                                ))}
-                            </div>
-                        </div>
-
-                        <div className="filter-group">
-                            <strong>Filter by Label:</strong>
-                            <div className="filter-checkboxes">
-                                {labels.map(label => (
-                                    <label key={label.id}>
-                                        <input
-                                            type="checkbox"
-                                            checked={filterLabels.includes(
-                                                label.id,
-                                            )}
-                                            onChange={() =>
-                                                toggleFilterLabel(label.id)}
-                                        />
-                                        {label.name}
-                                    </label>
-                                ))}
-                            </div>
-                        </div>
-                    </div>
 
                     <ul className="issue-list">
                         {filteredIssues.length === 0 && (

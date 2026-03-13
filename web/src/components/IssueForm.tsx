@@ -121,7 +121,7 @@ export function IssueForm(
 
                 <div className="form-actions">
                     <button type="submit" className="btn-save">
-                        Save Issue
+                        Save
                     </button>
                     <button
                         type="button"

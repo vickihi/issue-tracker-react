@@ -50,6 +50,11 @@ export function MembersPanel(
         setMembers((prev) => prev.filter((m) => m.id !== id));
     }
 
+    function handleCancel() {
+        setEditingId(null);
+        setEditingName("");
+    }
+
     return (
         <div className="side-panel">
             <h2>Members</h2>
@@ -67,30 +72,39 @@ export function MembersPanel(
                                                 setEditingName(e.target.value)}
                                         />
                                         <button
+                                            className="btn-save"
                                             onClick={() => handleRename(m.id)}
                                         >
                                             Save
                                         </button>
+                                        <button
+                                            className="btn-cancel"
+                                            onClick={handleCancel}
+                                        >
+                                            Cancel
+                                        </button>
+                                        <button
+                                            className="btn-delete"
+                                            onClick={() => handleDelete(m.id)}
+                                        >
+                                            Delete
+                                        </button>
                                     </>
                                 )
-                                : <span>{m.name}</span>}
-
-                            <button
-                                onClick={() => {
-                                    setEditingId(m.id);
-                                    setEditingName(m.name);
-                                }}
-                            >
-                                Edit
-                            </button>
-                            <button
-                                onClick={() => {
-                                    handleDelete(m.id);
-                                }}
-                                disabled={editingId === m.id}
-                            >
-                                Delete
-                            </button>
+                                : (
+                                    <>
+                                        <span>{m.name}</span>
+                                        <button
+                                            className="btn-edit"
+                                            onClick={() => {
+                                                setEditingId(m.id);
+                                                setEditingName(m.name);
+                                            }}
+                                        >
+                                            Edit
+                                        </button>
+                                    </>
+                                )}
                         </li>
                     );
                 })}
@@ -108,7 +122,7 @@ export function MembersPanel(
                         }
                     }}
                 />
-                <button onClick={handleCreate}>
+                <button className="btn-add" onClick={handleCreate}>
                     + Add
                 </button>
             </div>

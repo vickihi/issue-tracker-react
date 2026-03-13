@@ -20,9 +20,22 @@
 .side-panel {
     border: 1px solid #ddd;
     border-radius: 6px;
-    padding: 0 32px 16px;
+    padding: 0 32px 24px;
     margin-bottom: 16px;
     background: #ffffff;
+}
+
+.side-panel ul {
+    padding: 0;
+    list-style: none;
+}
+
+.side-panel li {
+    line-height: 1.8;
+}
+
+.side-panel button {
+    margin-left: 8px;
 }
 
 .issues-header {
@@ -30,19 +43,6 @@
     justify-content: space-between;
     align-items: center;
     margin-bottom: 16px;
-}
-
-.add-issue-button {
-    padding: 6px 12px;
-    border: none;
-    background: #2c7be5;
-    color: white;
-    border-radius: 4px;
-    cursor: pointer;
-}
-
-.add-issue-button:hover {
-    background: #1a68d1;
 }
 
 .issue-filters {
@@ -76,7 +76,7 @@
     margin: 0;
 }
 
-.issue-card {
+.issue-card, .issue-form-container {
     border: 1px solid #ddd;
     border-radius: 6px;
     padding: 16px;
@@ -120,53 +120,54 @@
     margin-top: 12px;
 }
 
-.issue-edit-button,
-.issue-save-button,
-.issue-cancel-button,
-.issue-delete-button {
-    padding: 6px 12px;
+.issue-empty {
+    color: #666;
+    font-style: italic;
+}
+
+/* .btn-edit,
+.btn-add,
+.btn-save,
+.btn-cancel,
+.btn-delete {
+    padding: 4px 8px;
     border: none;
     border-radius: 4px;
     cursor: pointer;
 }
 
-.issue-edit-button {
+.btn-edit, .btn-add {
     background: #2c7be5;
     color: white;
 }
 
-.issue-edit-button:hover {
+.btn-edit:hover, .btn-add:hover {
     background: #1a68d1;
 }
 
-.issue-save-button {
+.btn-save {
     background: #198754;
     color: white;
 }
 
-.issue-save-button:hover {
+.btn-save:hover {
     background: #157347;
 }
 
-.issue-cancel-button {
+.btn-cancel {
     background: #6c757d;
     color: white;
 }
 
-.issue-cancel-button:hover {
+.btn-cancel:hover {
     background: #5c636a;
 }
 
-.issue-delete-button {
+.btn-delete {
     background: #d9534f;
     color: white;
 }
 
-.issue-delete-button:hover {
+.btn-delete:hover {
     background: #c9302c;
-}
-
-.issue-empty {
-    color: #666;
-    font-style: italic;
-}
+} */

@@ -135,19 +135,19 @@ export function IssueCard(
 
                         <div className="issue-actions">
                             <button
-                                className="issue-save-button"
+                                className="btn-save"
                                 onClick={handleSave}
                             >
                                 Save
                             </button>
                             <button
-                                className="issue-cancel-button"
+                                className="btn-cancel"
                                 onClick={handleCancel}
                             >
                                 Cancel
                             </button>
                             <button
-                                className="issue-delete-button"
+                                className="btn-delete"
                                 onClick={handleDelete}
                             >
                                 Delete
@@ -173,7 +173,7 @@ export function IssueCard(
 
                         <div className="issue-actions">
                             <button
-                                className="issue-edit-button"
+                                className="btn-edit"
                                 onClick={() => setIsEditing(true)}
                             >
                                 Edit

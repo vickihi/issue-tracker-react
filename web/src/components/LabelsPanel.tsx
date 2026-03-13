@@ -50,6 +50,11 @@ export function LabelsPanel(
         setLabels((prev) => prev.filter((l) => l.id !== id));
     }
 
+    function handleCancel() {
+        setEditingId(null);
+        setEditingName("");
+    }
+
     return (
         <div className="side-panel">
             <h2>Labels</h2>
@@ -71,26 +76,29 @@ export function LabelsPanel(
                                         >
                                             Save
                                         </button>
+                                        <button onClick={handleCancel}>
+                                            Cancel
+                                        </button>
+                                        <button
+                                            onClick={() => handleDelete(l.id)}
+                                        >
+                                            Delete
+                                        </button>
                                     </>
                                 )
-                                : <span>{l.name}</span>}
-
-                            <button
-                                onClick={() => {
-                                    setEditingId(l.id);
-                                    setEditingName(l.name);
-                                }}
-                            >
-                                Edit
-                            </button>
-                            <button
-                                onClick={() => {
-                                    handleDelete(l.id);
-                                }}
-                                disabled={editingId === l.id}
-                            >
-                                Delete
-                            </button>
+                                : (
+                                    <>
+                                        <span>{l.name}</span>
+                                        <button
+                                            onClick={() => {
+                                                setEditingId(l.id);
+                                                setEditingName(l.name);
+                                            }}
+                                        >
+                                            Edit
+                                        </button>
+                                    </>
+                                )}
                         </li>
                     );
                 })}
