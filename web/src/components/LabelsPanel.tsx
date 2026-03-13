@@ -49,7 +49,7 @@ export function LabelsPanel({ projectId, labels, setLabels }: LabelsPanelProps) 
     }
 
     return (
-        <div>
+        <div className="side-panel">
             <h2>Labels</h2>
             <ul>
                 {labels.map(l => {

@@ -49,7 +49,7 @@ export function MembersPanel({ projectId, members, setMembers }: MembersPanelPro
     }
 
     return (
-        <div>
+        <div className="side-panel">
             <h2>Members</h2>
             <ul>
                 {members.map(m => {
