@@ -14,7 +14,7 @@
     border: 1px solid #ddd;
     border-radius: 6px;
     padding: 16px 16px 0;
-    background: #fafafa;    
+    background: #fafafa;
 }
 
 .side-panel {
@@ -22,7 +22,7 @@
     border-radius: 6px;
     padding: 0 32px 16px;
     margin-bottom: 16px;
-    background: #ffffff;    
+    background: #ffffff;
 }
 
 .issues-header {
@@ -52,7 +52,7 @@
     border: 1px solid #ddd;
     border-radius: 6px;
     padding: 32px;
-    background: #ffffff;    
+    background: #ffffff;
     margin-bottom: 20px;
 }
 

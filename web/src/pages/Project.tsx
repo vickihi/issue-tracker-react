@@ -1,11 +1,11 @@
-import { useEffect, useState } from "react";
 import { useParams } from "lib/router";
-import { Nav } from "../components/Nav.tsx";
-import { MembersPanel } from "../components/MembersPanel.tsx";
-import { LabelsPanel } from "../components/LabelsPanel.tsx";
-import { IssueForm } from "../components/IssueForm.tsx";
-import { IssueCard } from "../components/IssueCard.tsx";
+import { useEffect, useState } from "react";
 import { getList } from "../api/crud";
+import { IssueCard } from "../components/IssueCard.tsx";
+import { IssueForm } from "../components/IssueForm.tsx";
+import { LabelsPanel } from "../components/LabelsPanel.tsx";
+import { MembersPanel } from "../components/MembersPanel.tsx";
+import { Nav } from "../components/Nav.tsx";
 
 type Member = { id: number; name: string };
 type Label = { id: number; name: string };
@@ -39,12 +39,16 @@ export function Project() {
         setIssues(
             (data.issues || []).map((issue: any) => ({
                 ...issue,
-                assignees: issue.assignees.map((assignee: any) => typeof assignee === "object" ? assignee.id : assignee),
-                labels: issue.labels.map((label: any) => typeof label === "object" ? label.id : label),
-            }))
+                assignees: issue.assignees.map((assignee: any) =>
+                    typeof assignee === "object" ? assignee.id : assignee
+                ),
+                labels: issue.labels.map((label: any) =>
+                    typeof label === "object" ? label.id : label
+                ),
+            })),
         );
     }
-    
+
     useEffect(() => {
         if (projectId) {
             fetchProjectData();
@@ -52,7 +56,9 @@ export function Project() {
     }, [projectId, url]);
 
     function handleIssueUpdate(updated: Issue) {
-        setIssues(prev => prev.map(issue => issue.id === updated.id ? updated : issue));
+        setIssues(prev =>
+            prev.map(issue => issue.id === updated.id ? updated : issue)
+        );
     }
 
     function handleIssueDelete(id: number) {
@@ -72,13 +78,13 @@ export function Project() {
     }
 
     const filteredIssues = issues.filter(issue => {
-        const matchesSearch = issue.title.toLowerCase().includes(searchQuery.toLowerCase());
-        const matchesAssignees =
-            filterAssignees.length === 0 ||
-            filterAssignees.every(id => issue.assignees.includes(id));
-        const matchesLabels =
-            filterLabels.length === 0 ||
-            filterLabels.every(id => issue.labels.includes(id));
+        const matchesSearch = issue.title.toLowerCase().includes(
+            searchQuery.toLowerCase(),
+        );
+        const matchesAssignees = filterAssignees.length === 0
+            || filterAssignees.every(id => issue.assignees.includes(id));
+        const matchesLabels = filterLabels.length === 0
+            || filterLabels.every(id => issue.labels.includes(id));
         return matchesSearch && matchesAssignees && matchesLabels;
     });
 
@@ -117,7 +123,9 @@ export function Project() {
 
                     <div className="issue-filters">
                         <div className="filter-group">
-                            <label htmlFor="issue-search"><strong>Search by title</strong></label>
+                            <label htmlFor="issue-search">
+                                <strong>Search by title</strong>
+                            </label>
                             <input
                                 id="issue-search"
                                 type="text"
@@ -134,8 +142,11 @@ export function Project() {
                                     <label key={member.id}>
                                         <input
                                             type="checkbox"
-                                            checked={filterAssignees.includes(member.id)}
-                                            onChange={() => toggleFilterAssignee(member.id)}
+                                            checked={filterAssignees.includes(
+                                                member.id,
+                                            )}
+                                            onChange={() =>
+                                                toggleFilterAssignee(member.id)}
                                         />
                                         {member.name}
                                     </label>
@@ -150,8 +161,11 @@ export function Project() {
                                     <label key={label.id}>
                                         <input
                                             type="checkbox"
-                                            checked={filterLabels.includes(label.id)}
-                                            onChange={() => toggleFilterLabel(label.id)}
+                                            checked={filterLabels.includes(
+                                                label.id,
+                                            )}
+                                            onChange={() =>
+                                                toggleFilterLabel(label.id)}
                                         />
                                         {label.name}
                                     </label>
@@ -162,7 +176,9 @@ export function Project() {
 
                     <ul className="issue-list">
                         {filteredIssues.length === 0 && (
-                            <p className="issue-empty">No issues match your search or filters.</p>
+                            <p className="issue-empty">
+                                No issues match your search or filters.
+                            </p>
                         )}
                         {filteredIssues.map(issue => (
                             <IssueCard

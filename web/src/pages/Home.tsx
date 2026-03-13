@@ -1,32 +1,34 @@
-import { useEffect, useState } from "react";
 import { Link } from "lib/router";
-import { getList, createItem, updateItem, deleteItem } from "../api/crud";
+import { useEffect, useState } from "react";
+import { createItem, deleteItem, getList, updateItem } from "../api/crud";
 
 type Project = {
     id: number;
     name: string;
     url: string;
-}
+};
 
 export function Home() {
     const url = process.env.API_BASE_URL;
-    const [projects, setProjects] = useState<Project[]>([]); 
+    const [projects, setProjects] = useState<Project[]>([]);
     const [newProjectName, setNewProjectName] = useState("");
     const [editingId, setEditingId] = useState<number | null>(null);
     const [editingName, setEditingName] = useState("");
 
     useEffect(() => {
         async function getProjects(): Promise<void> {
-            const data = await getList(`${url}/projects/`);  
+            const data = await getList(`${url}/projects/`);
             setProjects(data);
         }
-        getProjects();   
-    }, [])
+        getProjects();
+    }, []);
 
     async function handleCreate(): Promise<void> {
         if (!newProjectName) return;
 
-        const data = await createItem(`${url}/projects/`, { name: newProjectName });
+        const data = await createItem(`${url}/projects/`, {
+            name: newProjectName,
+        });
         setProjects((prev) => [...prev, data]);
         setNewProjectName("");
     }
@@ -53,13 +55,13 @@ export function Home() {
             <div>
                 <input
                     type="text"
-                    value={newProjectName}               
-                    onChange={(e) => setNewProjectName(e.target.value)} 
+                    value={newProjectName}
+                    onChange={(e) => setNewProjectName(e.target.value)}
                     placeholder="Enter project name"
                 />
                 <button onClick={handleCreate}>
                     Create
-                </button> 
+                </button>
             </div>
 
             <h2>Projects</h2>
@@ -67,40 +69,43 @@ export function Home() {
                 {projects.map(p => {
                     return (
                         <li key={p.id}>
-                            {editingId === p.id ? (
-                                <input
-                                    type="text"
-                                    value={editingName}
-                                    onChange={(e) => setEditingName(e.target.value)}
-                                    onKeyDown={(e) => {
-                                        if (e.key === "Enter") {
-                                            handleRename(p.id);
-                                        } 
-                                    }}
-                                    autoFocus
-                                />
-                            ) : (
-                                <Link to={`/${p.id}`}>{p.name}</Link>
-                            )}
+                            {editingId === p.id
+                                ? (
+                                    <input
+                                        type="text"
+                                        value={editingName}
+                                        onChange={(e) =>
+                                            setEditingName(e.target.value)}
+                                        onKeyDown={(e) => {
+                                            if (e.key === "Enter") {
+                                                handleRename(p.id);
+                                            }
+                                        }}
+                                        autoFocus
+                                    />
+                                )
+                                : <Link to={`/${p.id}`}>{p.name}</Link>}
 
-                            <button 
-                                onClick={() => {                         
+                            <button
+                                onClick={() => {
                                     setEditingId(p.id);
-                                    setEditingName(p.name);                               
+                                    setEditingName(p.name);
                                 }}
                             >
                                 Edit
                             </button>
-                            <button 
-                                onClick={() => {handleDelete(p.id);}}
+                            <button
+                                onClick={() => {
+                                    handleDelete(p.id);
+                                }}
                                 disabled={editingId === p.id}
                             >
                                 Delete
-                            </button>    
+                            </button>
                         </li>
-                    )                 
+                    );
                 })}
             </ul>
         </>
-    ) 
+    );
 }

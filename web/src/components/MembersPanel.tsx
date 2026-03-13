@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { createItem, updateItem, deleteItem } from "../api/crud";
+import { createItem, deleteItem, updateItem } from "../api/crud";
 
 type Member = {
     id: number;
@@ -12,7 +12,9 @@ type MembersPanelProps = {
     setMembers: React.Dispatch<React.SetStateAction<Member[]>>;
 };
 
-export function MembersPanel({ projectId, members, setMembers }: MembersPanelProps) {
+export function MembersPanel(
+    { projectId, members, setMembers }: MembersPanelProps,
+) {
     const url = process.env.API_BASE_URL;
     const [newMemberName, setNewMemberName] = useState("");
     const [editingId, setEditingId] = useState<number | null>(null);
@@ -21,11 +23,11 @@ export function MembersPanel({ projectId, members, setMembers }: MembersPanelPro
     async function handleCreate(): Promise<void> {
         if (!newMemberName.trim()) return;
 
-        const data = await createItem(`${url}/members/`, { 
-            name: newMemberName, 
-            project: parseInt(projectId) 
+        const data = await createItem(`${url}/members/`, {
+            name: newMemberName,
+            project: parseInt(projectId),
         });
-        
+
         setMembers((prev) => [...prev, data]);
         setNewMemberName("");
     }
@@ -34,7 +36,7 @@ export function MembersPanel({ projectId, members, setMembers }: MembersPanelPro
         if (!editingName.trim()) return;
 
         await updateItem(`${url}/members/`, id, { name: editingName });
-        
+
         setMembers((prev) =>
             prev.map((m) => (m.id === id ? { ...m, name: editingName } : m))
         );
@@ -44,7 +46,7 @@ export function MembersPanel({ projectId, members, setMembers }: MembersPanelPro
 
     async function handleDelete(id: number): Promise<void> {
         await deleteItem(`${url}/members/`, id);
-        
+
         setMembers((prev) => prev.filter((m) => m.id !== id));
     }
 
@@ -55,43 +57,50 @@ export function MembersPanel({ projectId, members, setMembers }: MembersPanelPro
                 {members.map(m => {
                     return (
                         <li key={m.id}>
-                            {editingId === m.id ? (
-                                <>
-                                    <input
-                                        type="text"
-                                        value={editingName}
-                                        onChange={(e) => setEditingName(e.target.value)}
-                                    />
-                                    <button onClick={() => handleRename(m.id)}>Save</button>
-                                </>
-                            ) : (
-                                <span>{m.name}</span>
-                            )}
-                            
-                            <button 
-                                onClick={() => {                         
+                            {editingId === m.id
+                                ? (
+                                    <>
+                                        <input
+                                            type="text"
+                                            value={editingName}
+                                            onChange={(e) =>
+                                                setEditingName(e.target.value)}
+                                        />
+                                        <button
+                                            onClick={() => handleRename(m.id)}
+                                        >
+                                            Save
+                                        </button>
+                                    </>
+                                )
+                                : <span>{m.name}</span>}
+
+                            <button
+                                onClick={() => {
                                     setEditingId(m.id);
-                                    setEditingName(m.name);                               
+                                    setEditingName(m.name);
                                 }}
                             >
                                 Edit
                             </button>
-                            <button 
-                                onClick={() => { handleDelete(m.id); }}
+                            <button
+                                onClick={() => {
+                                    handleDelete(m.id);
+                                }}
                                 disabled={editingId === m.id}
                             >
                                 Delete
-                            </button>    
+                            </button>
                         </li>
-                    )
+                    );
                 })}
             </ul>
-            
+
             <div>
                 <input
                     type="text"
-                    value={newMemberName}               
-                    onChange={(e) => setNewMemberName(e.target.value)} 
+                    value={newMemberName}
+                    onChange={(e) => setNewMemberName(e.target.value)}
                     placeholder="Enter member name"
                     onKeyDown={(e) => {
                         if (e.key === "Enter") {
@@ -101,7 +110,7 @@ export function MembersPanel({ projectId, members, setMembers }: MembersPanelPro
                 />
                 <button onClick={handleCreate}>
                     + Add
-                </button> 
+                </button>
             </div>
         </div>
     );
