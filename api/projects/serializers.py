@@ -21,8 +21,8 @@ class LabelSerializer(serializers.ModelSerializer):
 
 class IssueSerializer(serializers.ModelSerializer):
     url = serializers.HyperlinkedIdentityField("issue-detail")
-    assignees = MemberSerializer(many=True, read_only=True)
-    labels = LabelSerializer(many=True, read_only=True)
+    # assignees = MemberSerializer(many=True, read_only=True)
+    # labels = LabelSerializer(many=True, read_only=True)
 
     class Meta:
         model = models.Issue
