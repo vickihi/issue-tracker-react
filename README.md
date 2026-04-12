@@ -31,15 +31,6 @@ The frontend was built from scratch using React with a custom client-side router
 
 ---
 
-### Pages
-
-| Type | Page |
-|------|-------|
-| Home | Project list with create, rename, delete |
-| Project | Issue list, member panel, label panel, issue filters |
-
----
-
 ### Project Structure
 
 ```
