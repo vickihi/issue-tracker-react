@@ -4,7 +4,7 @@
 A full-stack issue tracking web application built with a React frontend and a Django REST API backend (provided).
 Users can manage projects, track issues within each project, assign members and labels,
 and filter issues by title, assignees, or labels.
-The frontend was built from scratch using React with a custom client-side router, consuming the provided REST API.
+The frontend was built from scratch using React with a provided REST API.
 
 ---
 
@@ -25,7 +25,7 @@ This is a collaborative team project. My contributions include:
 - **Home/Project page scaffolding** — built the initial page structure and configured routing in `App.tsx`
 - **Project CRUD** — implemented display, create, rename, and delete on the Home page
 - **Generic CRUD helper** — extracted fetch logic into reusable functions, making it easy for other components to consume the API without duplicating code
-- **Component refactor** — split `Home.tsx` into smaller, focused components, reducing it from ~90 lines to ~30 and making each piece independently maintainable
+- **Component refactor** — split `Home.tsx` into smaller, focused components, making each piece independently maintainable
 
 ---
 
@@ -35,7 +35,6 @@ This is a collaborative team project. My contributions include:
 |------------|---------|
 | React 19 + TypeScript | Frontend UI |
 | Django 6 + Django REST Framework | Backend REST API (provided) |
-| Custom Router (lib/router) | Client-side routing |
 | Bun | Frontend package manager and dev server |
 | uv | Python package manager |
 | SQLite | Database (default Django) |
