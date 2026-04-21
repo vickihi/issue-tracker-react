@@ -29,6 +29,8 @@ export function ProjectPanel({ projects, onRename, onDelete }: ProjectsPanelProp
             <ul>
                 {projects.map(p => (
                     <li key={p.id}>
+
+                        {/* render logic: editingId === p.id → show input, otherwise show link */}
                         {editingId === p.id ? (
                             <>
                                 <input
@@ -38,7 +40,7 @@ export function ProjectPanel({ projects, onRename, onDelete }: ProjectsPanelProp
                                     onKeyDown={(e) => {
                                         if (e.key === "Enter") {
                                             handleSave(p.id);
-                                        } 
+                                        }
                                     }}
                                 autoFocus
                                 />
@@ -49,18 +51,19 @@ export function ProjectPanel({ projects, onRename, onDelete }: ProjectsPanelProp
                             <Link to={`/${p.id}`}>{p.name}</Link>
                         )}
 
+                        {/* trigger logic: click Edit → setEditingId → re-render */}
                         {editingId !== p.id && (
-                            <button 
-                                onClick={() => {                         
+                            <button
+                                onClick={() => {
                                     setEditingId(p.id);
-                                    setEditingName(p.name);                               
+                                    setEditingName(p.name);
                                 }}
                             >
                                 Edit
                             </button>
                         )}
 
-                        <button onClick={() => onDelete(p.id)}>Delete</button> 
+                        <button onClick={() => onDelete(p.id)}>Delete</button>
                     </li>  
                                                       
                 ))}
