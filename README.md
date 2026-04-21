@@ -18,6 +18,17 @@ The frontend was built from scratch using React with a custom client-side router
 
 ---
 
+### My Contribution
+This is a collaborative team project. My contributions include:
+
+- **Frontend–backend integration** — first to wire the frontend to the REST API via `fetch` and `API_BASE_URL`, establishing the initial data flow
+- **Home/Project page scaffolding** — built the initial page structure and configured routing in `App.tsx`
+- **Project CRUD** — implemented display, create, rename, and delete on the Home page
+- **Generic CRUD helper** — extracted fetch logic into reusable functions, making it easy for other components to consume the API without duplicating code
+- **Component refactor** — split `Home.tsx` into smaller, focused components, reducing it from ~90 lines to ~30 and making each piece independently maintainable
+
+---
+
 ### Technologies Used
 
 | Technology | Purpose |
@@ -28,15 +39,6 @@ The frontend was built from scratch using React with a custom client-side router
 | Bun | Frontend package manager and dev server |
 | uv | Python package manager |
 | SQLite | Database (default Django) |
-
----
-
-### Pages
-
-| Type | Page |
-|------|-------|
-| Home | Project list with create, rename, delete |
-| Project | Issue list, member panel, label panel, issue filters |
 
 ---
 
@@ -94,17 +96,6 @@ issue-tracker-react/
                 ├── hooks.ts
                 └── context.ts
 ```
-
----
-
-### My Contribution
-This is origionally a collaborative team project. My contributions include:
-
-- **Frontend–backend integration** — first to wire the frontend to the REST API via `fetch` and `API_BASE_URL`, establishing the initial data flow
-- **Home/Project page scaffolding** — built the initial page structure and configured routing in `App.tsx`
-- **Project CRUD** — implemented display, create, rename, and delete on the Home page
-- **Generic CRUD helper** — extracted fetch logic into reusable functions, making it easy for other components to consume the API without duplicating code
-- **Component refactor** — split `Home.tsx` into smaller, focused components, reducing it from ~90 lines to ~30 and making each piece independently maintainable
 
 ---
 
