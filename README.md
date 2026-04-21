@@ -142,12 +142,17 @@ uv run manage.py runserver
 
 API will be available at `http://localhost:8000`
 
+> `.env` is gitignored. Copy `.env.example` to `.env` before running — without it, API calls will fail with `process is not defined`.
+
 #### Frontend (React)
 
 ```bash
 cd web
+cp .env.example .env   # configure API base URL
 bun install
 bun dev
 ```
 
 Frontend will be available at `http://localhost:3000`
+
+
